@@ -121,4 +121,375 @@ header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px)
 <section class="timer" aria-labelledby="timer-title">
 <h2 id="timer-title">עוד רגע סופיה</h2>
 <p id="departure-status">4 בדצמבר · 09:15 · שעון ישראל</p>
-<div class="clock" id
+<div class="clock" id="clock" hidden>
+<div><strong id="days-left">0</strong><span>ימים</span></div>
+<div><strong id="hours-left">00</strong><span>שעות</span></div>
+<div><strong id="minutes-left">00</strong><span>דקות</span></div>
+<div><strong id="seconds-left">00</strong><span>שניות</span></div>
+</div>
+
+</section>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section id="weather" aria-labelledby="weather-title">
+<div class="section-head">
+<div>
+<h2 id="weather-title">❄ מזג האוויר בסופיה</h2>
+<p id="weather-status" class="muted" role="status">טוען תחזית לפי שעון סופיה…</p>
+</div>
+</div>
+<div id="weather-values" class="weather-widget" hidden></div>
+<div class="weather-note">
+<strong>טיפ להר ויטושה:</strong> ביום ראשון בבוקר בדקו את התחזית הנפרדת לאזור אלקו ואת מצב הגישה לפני היציאה. הנתונים כאן מתייחסים למרכז העיר.
+</div>
+<div class="weather-footer">
+<div class="weather-pills">
+<a class="weather-pill" href="https://weather.sinoptik.bg/sofia-bulgaria-100727011/5-days" target="_blank" rel="noopener">🏙️ תחזית 5 ימים לעיר</a>
+<a class="weather-pill" href="https://skipedia.org/en/vitosha-aleko-sofia/weather-forecast" target="_blank" rel="noopener">🏔️ תחזית לאלקו · הר ויטושה</a>
+</div>
+<small class="muted">רענון אוטומטי כל 15 דקות · <a href="https://open-meteo.com/">Open-Meteo</a></small>
+</div>
+</section>
+<section id="plan">
+<div class="section-head"><div><h2>המסלול שלנו בסופיה</h2><p class="muted">4–8 בדצמבר 2026 · השעות במסלול הן הצעה לפי שעון סופיה.</p></div><button id="print" class="btn secondary" type="button">הדפסת מסלול</button></div>
+<div class="days">
+<article class="card itinerary-day"><p class="day-tag">שישי · 4 בדצמבר</p><h3><span aria-hidden="true">🎄</span> שיטוט במרכז, שוק כריסמס וליל שישי</h3><ol class="stops">
+<li><span class="stop-time">13:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Vitosha+Boulevard+Sofia">שדרות ויטושה ופארק ארמון התרבות (NDK)</a></strong><p>התמקמות במלון וסיבוב היכרות רגלי לאורך המדרחוב המרכזי, עצירה לקפה/נשנוש והליכה ברחבת NDK.</p></div></li>
+<li><span class="stop-time">17:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=German+Christmas+Market+City+Garden+Sofia">שוק הכריסמס הגרמני בגן העיר</a></strong><p>עוברים דרך התיאטרון הלאומי איוון ואזוב אל הדוכנים המוארים – יין חם, מאפים ואווירת חג חורפית.</p></div></li>
+<li><span class="stop-time">20:00</span><div><strong>ארוחת ערב בשרית / בולגרית</strong><p>ארוחה טובה ומחממת באזור המרכז או בסמטאות שישמן ואנגל קנצ׳ב לקראת הלילה.</p></div></li>
+<li><span class="stop-time">22:30</span><div><strong>חימום ב־5L Speakeasy או Sense Rooftop</strong><p>מתחילים בקוקטיילים ב־5L Speakeasy Bar (שריינו מראש לחמישה) או ב־Sense Rooftop מול הקתדרלה המוארת.</p></div></li>
+<li><span class="stop-time">00:30</span><div><strong>מסיבת פופ ומיינסטרים ב־Carrusel Club</strong><p>ממשיכים ל־Carrusel Club עם קונספט קרקסי, להיטי פופ, R&amp;B והאוס מסחרי (מומלץ לשריין מראש לחמישה).</p></div></li>
+</ol></article>
+<article class="card itinerary-day"><p class="day-tag">שבת · 5 בדצמבר</p><h3><span aria-hidden="true">🏛️</span> קתדרלה, היסטוריה, קניון אחד וליל פופ</h3><ol class="stops">
+<li><span class="stop-time">10:00</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Alexander+Nevsky+Cathedral+Sofia">קתדרלת אלכסנדר נבסקי וסווטה סופיה</a></strong><p>מתחילים בקתדרלה המפורסמת, ממשיכים לכנסיית סווטה סופיה הסמוכה ולשוק העתיקות שבחוץ.</p></div></li>
+<li><span class="stop-time">12:00</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Saint+George+Rotunda+Sofia">הרוטונדה של גאורגי הקדוש והשוק המקורה</a></strong><p>שיטוט בחצר הפנימית של הרוטונדה העתיקה, ביקור במוזיאון ההיסטוריה של סופיה וטעימות בשוק המקורה שממול.</p></div></li>
+<li><span class="stop-time">15:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Paradise+Center+Sofia">קניות ב־Paradise Center (הקניון היחיד בטיול)</a></strong><p>נסיעה במטרו M2 לתחנת Vitosha לקניון הגדול בעיר לשופינג מרוכז של אופנה, ספורט וקוסמטיקת ורדים.</p></div></li>
+<li><span class="stop-time">19:30</span><div><strong>התארגנות וארוחת ערב במרכז</strong><p>חזרה למרכז, רענון במלון וארוחת ערב באזור גרף איגנטייב או ויטושה.</p></div></li>
+<li><span class="stop-time">22:30</span><div><strong>דרינק פתיחה ב־By The Way או Phi Cocktail Bar</strong><p>מתחילים בבר קוקטיילים או בר תוסס במרכז העיר לפני היציאה לרחבה.</p></div></li>
+<li><span class="stop-time">00:30</span><div><strong>פופ, רטרו ורחבה משוחררת ב־Gramophone Club</strong><p>לילה של להיטי פופ, ניינטיז-אלפיים ומוזיקה שמחה (או PM Club לאופציה נוצצת יותר עם קוד לבוש מסודר).</p></div></li>
+</ol></article>
+<article class="card itinerary-day"><p class="day-tag">ראשון · 6 בדצמבר</p><h3><span aria-hidden="true">🏔️</span> הר ויטושה, ספא מפשיר ושווקי כריסמס</h3><ol class="stops">
+<li><span class="stop-time">09:30–13:00</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Aleko+Hut+Vitosha+Sofia">הר ויטושה – אזור אלקו</a></strong><p>נסיעה ב־Bolt להר המושלג, תצפיות פנורמיות על סופיה, אוויר פסגות ומשקה חם בבקתה.</p></div></li>
+<li><span class="stop-time">13:00</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Boyana+Church+Sofia">מנזר בויאנה</a></strong><p>עצירה בכנסייה ההיסטורית המפורסמת בציורי הפרסקו שלה למרגלות ההר בדרך חזרה לעיר.</p></div></li>
+<li><span class="stop-time">15:00</span><div><strong>מסאז' וספא (חלון ההפשרה)</strong><p>שחרור שרירים אחרי ההר והקור – Victoria SPA, Padmalaya Massage, Тай Спа או מתחמי מלון (הזמינו מראש לחמישה).</p></div></li>
+<li><span class="stop-time">17:00</span><div><strong>בית הכנסת ו־<a href="https://www.google.com/maps/search/?api=1&amp;query=Sofia+Christmas+Fest+NDK">Sofia Christmas Fest ב־NDK</a></strong><p>ביקור בבית הכנסת המרכזי (פתוח בראשון), הליכה בפארק והמשך לשוק הכריסמס ב־NDK כולל החלקה על הקרח אם מתאים.</p></div></li>
+<li><span class="stop-time">20:00</span><div><strong>ארוחה בולגרית וברים שכונתיים</strong><p>ארוחה מסורתית במֶחָנָה וערב נינוח יותר בברים במרכז (The Cocktail Bar, The Gin House או Sputnik).</p></div></li>
+</ol></article>
+<article class="card itinerary-day"><p class="day-tag">שני · 7 בדצמבר</p><h3><span aria-hidden="true">🧣</span> להסתובב בסופיה, שווקים ולילה אחרון</h3><ol class="stops">
+<li><span class="stop-time">10:30</span><div><strong>בראנץ׳ ושמירת מזוודות במלון</strong><p>צ׳ק-אאוט, השארת התיקים באחסון של המלון ויציאה לבוקר נינוח בלי למהר.</p></div></li>
+<li><span class="stop-time">12:00</span><div><strong>שיטוט ברחוב <a href="https://www.google.com/maps/search/?api=1&amp;query=Graf+Ignatiev+Street+Sofia">גרף איגנטייב</a>, סמטאות שישמן והשוק המקורה</strong><p>הליכה חופשית ברחובות הציוריים, עצירה בכיכר סלבייקוב, דוכני ספרים/עתיקות וטעימות אוכל רחוב מקומי.</p></div></li>
+<li><span class="stop-time">14:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Borisova+Gradina+Sofia">בוריסובה גרדינה</a> (גן המלך בוריס)</strong><p>טיול רגלי בפארק הירוק-חורפי הגדול של סופיה עם קפה חם לדרך (ואם גשום – גלריית Kvadrat 500 או חדר בריחה).</p></div></li>
+<li><span class="stop-time">17:30</span><div><strong>סיבוב אורות אחרון בשווקי הכריסמס</strong><p>חזרה למרכז העיר לסיבוב השלמות בין דוכני החג, יין חם ואווירת כריסמס בערב.</p></div></li>
+<li><span class="stop-time">19:30</span><div><strong>איסוף מזוודות מהמלון</strong><p>אוספים את התיקים לפני סגירת האחסון ומוודאים שלנהג יש את הטרמינל הנכון ומקום לכל התיקים של החמישה.</p></div></li>
+<li><span class="stop-time">20:00–22:00</span><div><strong>ארוחת פרידה בולגרית</strong><p>ארוחת ערב עשירה במרכז העיר עם מנות לחלוקה, בשרים וקינוח.</p></div></li>
+<li><span class="stop-time">22:00–01:45</span><div><strong>לילה אחרון: ברי קוקטיילים או חדר קריוקי מחומם</strong><p>הרמת כוסית ב־5L Speakeasy Bar / Phi Cocktail Bar או חדר קריוקי פרטי (ודאו מראש מקום מחומם שאפשר להמתין בו עם מזוודות עד הנסיעה לשדה).</p></div></li>
+<li><span class="stop-time">02:00 · שלישי</span><div><strong>יציאה מתוכננת לשדה</strong><p>הזמינו נסיעה מראש והתאימו את שעת האיסוף למיקום ולזמן הנסיעה. היעד הוא להגיע לטרמינל עד 03:00 לפי שעון סופיה.</p></div></li>
+</ol></article>
+<article class="card itinerary-day"><p class="day-tag">שלישי · 8 בדצמבר</p><h3><span aria-hidden="true">🧳</span> יום החזרה · בשדה עד 03:00</h3><ol class="stops">
+<li><span class="stop-time">לפני היציאה</span><div><strong>בדיקה אחרונה והחזרי מס</strong><p>דרכון, טלפון, כרטיס עלייה למטוס ומזוודה, והחתמת טפסי Tax Free בשדה לפני הצ׳ק-אין.</p></div></li>
+<li><span class="stop-time">בדרך</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Sofia+Airport">נמל התעופה של סופיה</a></strong><p>בודקים את הטרמינל בפרטי ההזמנה ומתאמים את נקודת ההורדה בהתאם.</p></div></li>
+</ol></article>
+</div>
+<p class="route-sources"><a href="https://www.mybulgaria.co.il/sofia-in-winter-travel-guide/">מדריך סופיה בחורף</a> · <a href="https://www.paradise-center.com/en/contact">שעות ותחבורה לקניון</a> · <a href="https://dev.sofiachristmasfest.bg/en/programa">תוכנית פסטיבל חג המולד</a> · <a href="https://nationalgallery.bg/visiting/kvadrat-500/">שעות הגלריה</a></p>
+</section>
+<section id="ideas">
+<div class="section-head"><div><h2>מה בא לנו עכשיו?</h2><p class="muted">רעיונות להחלפה במסלול לפי מזג האוויר ומצב הרוח.</p></div>
+<button id="pick-idea" class="btn" type="button">🎲 תבחרו בשבילנו</button></div>
+<div aria-live="polite"><a id="picked-idea" class="picked" hidden></a></div>
+<div class="links">
+<article class="card idea-card" id="idea-market"><span class="idea-icon" aria-hidden="true">🎄</span><h3>שוק חג המולד והחלקה על הקרח</h3><p>יין חם, שוקו חם ודוכנים ב־NDK. אם המשטח פתוח ובא לכם לזוז, הוסיפו סיבוב החלקה.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Sofia+Christmas+Fest+NDK">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-food"><span class="idea-icon" aria-hidden="true">🥐</span><h3>סיבוב טעימות בולגרי</h3><p>התחילו בבניצה וקפה, והמשיכו לשוק המקורה במרכז. כל אחד בוחר משהו קטן לשולחן.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Central+Sofia+Market+Hall">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-art"><span class="idea-icon" aria-hidden="true">🎨</span><h3>יום גשם ב־Kvadrat 500</h3><p>גלריה ליד אלכסנדר נבסקי. אפשר לשלב עם עצירת קינוח אם הגשם ממשיך.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Kvadrat+500+Sofia">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-history"><span class="idea-icon" aria-hidden="true">🏛️</span><h3>סרדיקה מתחת לעיר</h3><p>חפשו את השרידים הרומיים ליד תחנת סרדיקה והמשיכו לכיוון בניין המרחצאות הישן.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ancient+Serdica+Complex+Sofia">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-night"><span class="idea-icon" aria-hidden="true">🪩</span><h3>לילה של פופ וברים</h3><p>שילוב של בר קוקטיילים (5L, By The Way או Sense Rooftop) עם רחבה ב־Carrusel או Gramophone.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Carrusel+Club+Sofia">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-park"><span class="idea-icon" aria-hidden="true">🌲</span><h3>טיול בפארק עם קפה לדרך</h3><p>אם יבש ונעים, קחו משהו חם וצאו להליכה בבוריסובה גרדינה.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Borisova+Gradina+Sofia">פתיחה במפה</a></article>
+</div>
+</section>
+<section id="drinks">
+<div class="section-head"><div><h2>ספירת אלכוהול</h2><p class="muted">יומן משקאות אלכוהוליים שנשמר בדפדפן הזה.</p></div>
+<p class="total" aria-live="polite">סה״כ דרינקים <strong id="drink-total">0</strong></p></div>
+<div class="drink-grid">
+<div class="card drink-card"><h3>🍷 יין חם</h3><div class="drink-controls">
+<button type="button" id="minus-mulled" data-drink="mulled" data-delta="-1" aria-label="הפחתת 🍷 יין חם">−</button>
+<output id="count-mulled" aria-label="כמות 🍷 יין חם">0</output>
+<button type="button" data-drink="mulled" data-delta="1" aria-label="הוספת 🍷 יין חם">+</button>
+</div></div>
+<div class="card drink-card"><h3>🍺 בירה</h3><div class="drink-controls">
+<button type="button" id="minus-beer" data-drink="beer" data-delta="-1" aria-label="הפחתת 🍺 בירה">−</button>
+<output id="count-beer" aria-label="כמות 🍺 בירה">0</output>
+<button type="button" data-drink="beer" data-delta="1" aria-label="הוספת 🍺 בירה">+</button>
+</div></div>
+<div class="card drink-card"><h3>🍸 קוקטייל</h3><div class="drink-controls">
+<button type="button" id="minus-cocktail" data-drink="cocktail" data-delta="-1" aria-label="הפחתת 🍸 קוקטייל">−</button>
+<output id="count-cocktail" aria-label="כמות 🍸 קוקטייל">0</output>
+<button type="button" data-drink="cocktail" data-delta="1" aria-label="הוספת 🍸 קוקטייל">+</button>
+</div></div>
+<div class="card drink-card"><h3>🥃 ראקיה</h3><div class="drink-controls">
+<button type="button" id="minus-rakia" data-drink="rakia" data-delta="-1" aria-label="הפחתת 🥃 ראקיה">−</button>
+<output id="count-rakia" aria-label="כמות 🥃 ראקיה">0</output>
+<button type="button" data-drink="rakia" data-delta="1" aria-label="הוספת 🥃 ראקיה">+</button>
+</div></div>
+<div class="card drink-card"><h3>🥂 אחר</h3><div class="drink-controls">
+<button type="button" id="minus-other" data-drink="other" data-delta="-1" aria-label="הפחתת 🥂 אחר">−</button>
+<output id="count-other" aria-label="כמות 🥂 אחר">0</output>
+<button type="button" data-drink="other" data-delta="1" aria-label="הוספת 🥂 אחר">+</button>
+</div></div>
+</div>
+<p id="drink-message" role="status"></p>
+</section>
+<section id="packing">
+<div class="section-head"><div><h2>מה אורזים</h2><p class="muted">סמנו מה כבר בפנים. הסימונים נשמרים בדפדפן הזה.</p><label for="packed" id="packed-label">0 פריטים ארוזים</label><progress id="packed" value="0" max="1"></progress><p id="packing-message" role="status"></p></div></div>
+<div class="pack-grid">
+<fieldset class="card"><legend>בתיק שעולה למטוס</legend>
+<label class="check"><input type="checkbox" value="passport"><span>דרכון ומסמכי נסיעה זמינים גם אופליין</span></label>
+<label class="check"><input type="checkbox" value="wallet"><span>טלפון, ארנק וכרטיס תשלום (כולל קצת לב בולגרי BGN)</span></label>
+<label class="check"><input type="checkbox" value="battery"><span>סוללה ניידת וכבל</span></label>
+<label class="check"><input type="checkbox" value="meds"><span>תרופות אישיות</span></label>
+<label class="check"><input type="checkbox" value="spare"><span>סט בסיסי להחלפה</span></label>
+</fieldset>
+<fieldset class="card"><legend>בחורף ועל הגוף</legend>
+<label class="check"><input type="checkbox" value="coat"><span>מעיל חם</span></label>
+<label class="check"><input type="checkbox" value="layers"><span>שכבות חמות וגרביים עבים</span></label>
+<label class="check"><input type="checkbox" value="gloves"><span>כובע, כפפות וצעיף</span></label>
+<label class="check"><input type="checkbox" value="shoes"><span>נעליים נוחות שמתאימות גם למדרכות רטובות/שלג</span></label>
+<label class="check"><input type="checkbox" value="night"><span>בגדים ליציאה בערב ולמועדונים</span></label>
+</fieldset>
+<fieldset class="card"><legend>במזוודה המשותפת</legend>
+<label class="check"><input type="checkbox" value="toiletries"><span>ערכת רחצה אחת לחמישה</span></label>
+<label class="check"><input type="checkbox" value="adapter"><span>מטענים ומתאם לפי הצורך</span></label>
+<label class="check"><input type="checkbox" value="bags"><span>שקיות נפרדות לבגדים של כל אחד מהחמישה</span></label>
+<label class="check"><input type="checkbox" value="space"><span>מקום פנוי לקניות וקוסמטיקת ורדים</span></label>
+<label class="check"><input type="checkbox" value="allowance"><span>בדיקת מידות ומשקל הכבודה מול החברה</span></label>
+</fieldset>
+</div>
+</section>
+<section id="links">
+<div class="section-head"><div><h2>לפתוח בדרך</h2><p class="muted">בדקו שעות שוק ותוכנית מסיבות סמוך לנסיעה.</p></div></div>
+<div class="links">
+<div class="card"><a href="https://dev.sofiachristmasfest.bg/en">Sofia Christmas Fest</a><p>שוק חג המולד בפארק NDK ותוכנית האירועים.</p></div>
+<div class="card"><a href="https://www.google.com/maps/search/?api=1&amp;query=City+Garden+Sofia">גן העיר במפה</a><p>אזור השוק הגרמני והתיאטרון הלאומי.</p></div>
+<div class="card"><a href="https://www.google.com/maps/search/?api=1&amp;query=Alexander+Nevsky+Cathedral+Sofia">קתדרלת אלכסנדר נבסקי</a><p>נקודת התחלה לסיבוב במרכז.</p></div>
+</div>
+</section>
+</main>
+<footer class="wrap">סופיה בחורף</footer>
+<noscript><p class="wrap">יש להפעיל JavaScript כדי להשתמש בספירה לאחור ולשמור את הסימונים.</p></noscript>
+<script>
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+const packingKey = "sofia-winter.packing.v1";
+
+function readStorage(key, fallback) {
+try {
+return JSON.parse(localStorage.getItem(key)) ?? fallback;
+} catch {
+return fallback;
+}
+}
+
+function updateStorage(key, value) {
+try {
+if (value === null) localStorage.removeItem(key);
+else localStorage.setItem(key, JSON.stringify(value));
+return true;
+} catch {
+return false;
+}
+}
+
+const countdownTarget = Date.parse("2026-12-04T09:15:00+02:00");
+
+function renderCountdown() {
+const remaining = Math.max(0, Math.ceil((countdownTarget - Date.now()) / 1000));
+byId("clock").hidden = remaining === 0;
+if (remaining === 0) {
+byId("departure-status").textContent = "הגיע הזמן לסופיה! ❄";
+return;
+}
+byId("days-left").textContent = Math.floor(remaining / 86400);
+byId("hours-left").textContent = String(Math.floor(remaining / 3600) % 24).padStart(2, "0");
+byId("minutes-left").textContent = String(Math.floor(remaining / 60) % 60).padStart(2, "0");
+byId("seconds-left").textContent = String(remaining % 60).padStart(2, "0");
+}
+
+renderCountdown();
+setInterval(renderCountdown, 1000);
+
+const ideaCards = [...document.querySelectorAll(".idea-card")];
+let previousIdea;
+byId("pick-idea").addEventListener("click", () => {
+const choices = ideaCards.filter((card) => card !== previousIdea);
+previousIdea = choices[Math.floor(Math.random() * choices.length)];
+const result = byId("picked-idea");
+result.textContent = previousIdea.querySelector("h3").textContent;
+result.href = "#" + previousIdea.id;
+result.hidden = false;
+});
+
+const drinksKey = "sofia-winter.alcohol.v1";
+const drinkTypes = ["mulled", "beer", "cocktail", "rakia", "other"];
+const storedDrinks = readStorage(drinksKey, {});
+const drinks = Object.fromEntries(drinkTypes.map((type) => {
+const count = storedDrinks[type];
+return [type, Number.isSafeInteger(count) && count >= 0 ? count : 0];
+}));
+
+function renderDrinks() {
+for (const type of drinkTypes) {
+byId("count-" + type).textContent = drinks[type];
+byId("minus-" + type).disabled = drinks[type] === 0;
+}
+byId("drink-total").textContent = Object.values(drinks).reduce((total, count) => total + count, 0);
+}
+
+byId("drinks").addEventListener("click", (event) => {
+const button = event.target.closest("button[data-drink]");
+if (!button) return;
+const type = button.dataset.drink;
+drinks[type] = Math.max(0, drinks[type] + Number(button.dataset.delta));
+const saved = updateStorage(drinksKey, drinks);
+byId("drink-message").textContent = saved ? "" : "הספירה זמינה עד לסגירת הדף.";
+renderDrinks();
+});
+
+renderDrinks();
+
+const checks = [...document.querySelectorAll("#packing input[type=checkbox]")];
+const savedPacking = readStorage(packingKey, []);
+const packedItems = new Set(Array.isArray(savedPacking) ? savedPacking : []);
+for (const checkbox of checks) checkbox.checked = packedItems.has(checkbox.value);
+
+function renderPacking() {
+const checked = checks.filter((checkbox) => checkbox.checked);
+byId("packed").max = checks.length;
+byId("packed").value = checked.length;
+byId("packed-label").textContent = checked.length + " מתוך " + checks.length + " פריטים ארוזים";
+return checked.map((checkbox) => checkbox.value);
+}
+
+byId("packing").addEventListener("change", (event) => {
+if (!checks.includes(event.target)) return;
+const saved = updateStorage(packingKey, renderPacking());
+byId("packing-message").textContent = saved ? "" : "הסימונים יישמרו עד לסגירת הדף.";
+});
+
+renderPacking();
+byId("print").addEventListener("click", () => window.print());
+
+const sofiaDate = new Intl.DateTimeFormat("en-CA", {
+timeZone: "Europe/Sofia", year: "numeric", month: "2-digit", day: "2-digit"
+});
+const sofiaUpdate = new Intl.DateTimeFormat("he-IL", {
+timeZone: "Europe/Sofia", dateStyle: "medium", timeStyle: "short"
+});
+const weatherUrl = "https://api.open-meteo.com/v1/forecast?" + new URLSearchParams({
+latitude: "42.6977", longitude: "23.3219", timezone: "Europe/Sofia",
+current: "temperature_2m,apparent_temperature,weather_code",
+daily: "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+forecast_days: "1"
+});
+let weatherPending = false;
+
+function describeWeather(code) {
+if (code === 0) return { icon: "☀️", label: "שמיים בהירים" };
+if (code <= 3) return { icon: "⛅", label: "מעונן חלקית" };
+if (code === 45 || code === 48) return { icon: "🌫️", label: "ערפל חורפי" };
+if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { icon: "🌧️", label: "גשם קל עד בינוני" };
+if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { icon: "❄️", label: "שלג בסופיה" };
+if (code >= 95) return { icon: "⛈️", label: "סופת רעמים" };
+return { icon: "🌨️", label: "מזג אוויר חורפי" };
+}
+
+async function refreshWeather() {
+if (weatherPending) return;
+weatherPending = true;
+const status = document.getElementById("weather-status");
+const values = document.getElementById("weather-values");
+try {
+const response = await fetch(weatherUrl, {
+cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
+signal: AbortSignal.timeout(10000)
+});
+if (!response.ok) throw new Error("Weather service unavailable");
+const {current, daily} = await response.json();
+const today = sofiaDate.format(new Date());
+if (daily.time[0] !== today || !current.time.startsWith(today + "T")) {
+throw new Error("Weather data is out of date");
+}
+const readings = [current.temperature_2m, current.apparent_temperature,
+daily.temperature_2m_min[0], daily.temperature_2m_max[0],
+daily.precipitation_probability_max[0]];
+if (!readings.every(Number.isFinite)) throw new Error("Weather data is incomplete");
+const [temp, feels, low, high, precipitation] = readings.map(Math.round);
+const { icon, label } = describeWeather(current.weather_code ?? 3);
+
+const mainRow = document.createElement("div");
+mainRow.className = "weather-main";
+
+const nowWrap = document.createElement("div");
+nowWrap.className = "weather-now";
+
+const emojiBox = document.createElement("div");
+emojiBox.className = "weather-emoji";
+emojiBox.setAttribute("aria-hidden", "true");
+emojiBox.textContent = icon;
+
+const tempInfo = document.createElement("div");
+const tempEl = document.createElement("strong");
+tempEl.className = "weather-temp";
+tempEl.textContent = temp + "°C";
+const descEl = document.createElement("p");
+descEl.className = "weather-desc";
+descEl.textContent = label + " · מרכז סופיה";
+tempInfo.append(tempEl, descEl);
+
+nowWrap.append(emojiBox, tempInfo);
+
+const badge = document.createElement("span");
+badge.className = "weather-badge";
+badge.textContent = temp <= 3 ? "🧥 חובה מעיל, כפפות וכובע" : "🧣 שכבות חמות מומלצות";
+
+mainRow.append(nowWrap, badge);
+
+const statsGrid = document.createElement("div");
+statsGrid.className = "weather-metrics";
+const statItems = [
+{ title: "מרגיש כמו", val: feels + "°C" },
+{ title: "מינימום היום", val: low + "°C" },
+{ title: "מקסימום היום", val: high + "°C" },
+{ title: "סיכוי למשקעים", val: precipitation + "%" }
+];
+for (const item of statItems) {
+const box = document.createElement("div");
+box.className = "weather-stat";
+const span = document.createElement("span");
+span.textContent = item.title;
+const strong = document.createElement("strong");
+strong.textContent = item.val;
+box.append(span, strong);
+statsGrid.append(box);
+}
+
+values.replaceChildren(mainRow, statsGrid);
+values.hidden = false;
+status.textContent = "עודכן ב־" + sofiaUpdate.format(new Date()) + " · שעון סופיה";
+} catch {
+values.hidden = true;
+status.textContent = "התחזית לא זמינה כרגע. נסו את קישור התחזית לעיר למטה.";
+} finally {
+weatherPending = false;
+}
+}
+
+refreshWeather();
+setInterval(refreshWeather, 15 * 60 * 1000);
+document.addEventListener("visibilitychange", () => {
+if (!document.hidden) refreshWeather();
+});
+</script>
+
+</body>
+</html>
