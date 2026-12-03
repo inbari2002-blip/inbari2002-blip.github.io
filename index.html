@@ -91,6 +91,25 @@ header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px)
 .stops p{margin:0}
 .route-sources{margin-block:1rem 0;color:var(--muted)}
 @media(max-width:25rem){.itinerary-day .stops li{grid-template-columns:1fr;gap:.15rem}}
+
+/* Upgraded Weather Widget */
+.weather-widget{background:linear-gradient(135deg,#fffaff 0%,#f5ebfa 60%,#fff4de 100%);border:1px solid #dec9ea;border-radius:1.25rem;padding:1.4rem;box-shadow:0 .35rem 0 #e9dcee;display:grid;gap:1.25rem}
+.weather-main{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.weather-now{display:flex;align-items:center;gap:1rem}
+.weather-emoji{font-size:3.2rem;line-height:1;background:#fff;border:1px solid #ead8f5;border-radius:1rem;width:4.5rem;height:4.5rem;display:grid;place-items:center;box-shadow:0 .2rem .5rem #41245d14}
+.weather-temp{font-size:clamp(2.4rem,5vw,3.3rem);font-weight:800;line-height:1;color:var(--green);font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}
+.weather-desc{font-weight:700;color:var(--ink);margin:.2rem 0 0;font-size:1.05rem}
+.weather-badge{background:#ead8f5;color:var(--green);font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:2rem}
+.weather-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.weather-stat{background:rgba(255,255,255,.8);border:1px solid #e6d9ec;border-radius:.85rem;padding:.75rem .6rem;text-align:center}
+.weather-stat span{display:block;font-size:.82rem;color:var(--muted);margin-bottom:.2rem}
+.weather-stat strong{display:block;font-size:1.2rem;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
+.weather-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+.weather-pills{display:flex;gap:.6rem;flex-wrap:wrap}
+.weather-pill{display:inline-flex;align-items:center;gap:.35rem;background:var(--white);border:1px solid #d5bfe3;border-radius:2rem;padding:.4rem .95rem;font-size:.9rem;font-weight:700;text-decoration:none;color:var(--green);transition:background .15s,transform .15s}
+.weather-pill:hover{background:#f3e5fa;transform:translateY(-1px)}
+.weather-note{background:#fff5e0;border-inline-start:4px solid #db9d54;padding:.65rem .95rem;border-radius:.65rem;font-size:.92rem;margin-top:.85rem}
+@media(max-width:38rem){.weather-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -115,12 +134,23 @@ header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px)
 </header>
 <main class="wrap">
 <section id="weather" aria-labelledby="weather-title">
-<div class="section-head"><div><h2 id="weather-title">❄ מזג האוויר היום בסופיה</h2>
-<p id="weather-status" role="status">טוען תחזית לפי שעון סופיה…</p></div></div>
-<div id="weather-values" class="card" hidden></div>
-<p class="muted">רענון אוטומטי כל 15 דקות · נתונים מ־<a href="https://open-meteo.com/">Open-Meteo</a></p>
-<p class="route-sources"><a href="https://weather.sinoptik.bg/sofia-bulgaria-100727011/5-days">תחזית עדכנית לעיר</a> · <a href="https://skipedia.org/en/vitosha-aleko-sofia/weather-forecast">תחזית נפרדת לאלקו בהר ויטושה</a></p>
-<p>ביום ראשון בדקו את תחזית ההר ואת מצב הגישה לפני היציאה. הטמפרטורות כאן מתייחסות לעיר בלבד.</p>
+<div class="section-head">
+<div>
+<h2 id="weather-title">❄ מזג האוויר בסופיה</h2>
+<p id="weather-status" class="muted" role="status">טוען תחזית לפי שעון סופיה…</p>
+</div>
+</div>
+<div id="weather-values" class="weather-widget" hidden></div>
+<div class="weather-note">
+<strong>טיפ להר ויטושה:</strong> ביום ראשון בבוקר בדקו את התחזית הנפרדת לאזור אלקו ואת מצב הגישה לפני היציאה. הנתונים כאן מתייחסים למרכז העיר.
+</div>
+<div class="weather-footer">
+<div class="weather-pills">
+<a class="weather-pill" href="https://weather.sinoptik.bg/sofia-bulgaria-100727011/5-days" target="_blank" rel="noopener">🏙️ תחזית 5 ימים לעיר</a>
+<a class="weather-pill" href="https://skipedia.org/en/vitosha-aleko-sofia/weather-forecast" target="_blank" rel="noopener">🏔️ תחזית לאלקו · הר ויטושה</a>
+</div>
+<small class="muted">רענון אוטומטי כל 15 דקות · <a href="https://open-meteo.com/">Open-Meteo</a></small>
+</div>
 </section>
 <section id="plan">
 <div class="section-head"><div><h2>המסלול שלנו בסופיה</h2><p class="muted">4–7 בדצמבר 2026 (שישי עד שני בערב) · השעות במסלול הן הצעה לפי שעון סופיה.</p></div><button id="print" class="btn secondary" type="button">הדפסת מסלול</button></div>
@@ -349,11 +379,21 @@ timeZone: "Europe/Sofia", dateStyle: "medium", timeStyle: "short"
 });
 const weatherUrl = "https://api.open-meteo.com/v1/forecast?" + new URLSearchParams({
 latitude: "42.6977", longitude: "23.3219", timezone: "Europe/Sofia",
-current: "temperature_2m,apparent_temperature",
+current: "temperature_2m,apparent_temperature,weather_code",
 daily: "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
 forecast_days: "1"
 });
 let weatherPending = false;
+
+function describeWeather(code) {
+if (code === 0) return { icon: "☀️", label: "שמיים בהירים" };
+if (code <= 3) return { icon: "⛅", label: "מעונן חלקית" };
+if (code === 45 || code === 48) return { icon: "🌫️", label: "ערפל חורפי" };
+if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { icon: "🌧️", label: "גשם קל עד בינוני" };
+if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { icon: "❄️", label: "שלג בסופיה" };
+if (code >= 95) return { icon: "⛈️", label: "סופת רעמים" };
+return { icon: "🌨️", label: "מזג אוויר חורפי" };
+}
 
 async function refreshWeather() {
 if (weatherPending) return;
@@ -376,17 +416,58 @@ daily.temperature_2m_min[0], daily.temperature_2m_max[0],
 daily.precipitation_probability_max[0]];
 if (!readings.every(Number.isFinite)) throw new Error("Weather data is incomplete");
 const [temp, feels, low, high, precipitation] = readings.map(Math.round);
-const labels = ["עכשיו", "מרגיש כמו", "מינימום היום", "מקסימום היום", "סיכוי מרבי למשקעים היום"];
-const figures = [temp, feels, low, high, precipitation];
-values.replaceChildren(...labels.map((label, index) => {
-const row = document.createElement("p");
-const figure = document.createElement("bdi");
-figure.textContent = figures[index] + (index === 4 ? "%" : "°C");
-row.append(label + " · ", figure);
-return row;
-}));
+const { icon, label } = describeWeather(current.weather_code ?? 3);
+
+const mainRow = document.createElement("div");
+mainRow.className = "weather-main";
+
+const nowWrap = document.createElement("div");
+nowWrap.className = "weather-now";
+
+const emojiBox = document.createElement("div");
+emojiBox.className = "weather-emoji";
+emojiBox.setAttribute("aria-hidden", "true");
+emojiBox.textContent = icon;
+
+const tempInfo = document.createElement("div");
+const tempEl = document.createElement("strong");
+tempEl.className = "weather-temp";
+tempEl.textContent = temp + "°C";
+const descEl = document.createElement("p");
+descEl.className = "weather-desc";
+descEl.textContent = label + " · מרכז סופיה";
+tempInfo.append(tempEl, descEl);
+
+nowWrap.append(emojiBox, tempInfo);
+
+const badge = document.createElement("span");
+badge.className = "weather-badge";
+badge.textContent = temp <= 3 ? "🧥 חובה מעיל, כפפות וכובע" : "🧣 שכבות חמות מומלצות";
+
+mainRow.append(nowWrap, badge);
+
+const statsGrid = document.createElement("div");
+statsGrid.className = "weather-metrics";
+const statItems = [
+{ title: "מרגיש כמו", val: feels + "°C" },
+{ title: "מינימום היום", val: low + "°C" },
+{ title: "מקסימום היום", val: high + "°C" },
+{ title: "סיכוי למשקעים", val: precipitation + "%" }
+];
+for (const item of statItems) {
+const box = document.createElement("div");
+box.className = "weather-stat";
+const span = document.createElement("span");
+span.textContent = item.title;
+const strong = document.createElement("strong");
+strong.textContent = item.val;
+box.append(span, strong);
+statsGrid.append(box);
+}
+
+values.replaceChildren(mainRow, statsGrid);
 values.hidden = false;
-status.textContent = "נטען ב־" + sofiaUpdate.format(new Date()) + " · שעון סופיה";
+status.textContent = "עודכן ב־" + sofiaUpdate.format(new Date()) + " · שעון סופיה";
 } catch {
 values.hidden = true;
 status.textContent = "התחזית לא זמינה כרגע. נסו את קישור התחזית לעיר למטה.";
