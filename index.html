@@ -58,7 +58,7 @@ progress{display:block;width:min(22rem,100%);height:.8rem;accent-color:var(--gre
 footer{padding-block:1.5rem;color:var(--muted)}
 @media(max-width:46rem){.hero,.pack-grid,.links{grid-template-columns:1fr}.hero{gap:1.3rem}}
 @media(max-width:34rem){.days{grid-template-columns:1fr}}
-@media print{header{background:white;color:black}.hero{display:block;padding-block:0}.hero h1{font-size:2.5rem}.eyebrow{color:black}.timer,nav,#packing,#links,#ideas,#drinks,#weather,footer,.btn{display:none!important}main>section{border:0}.card{break-inside:avoid}.days{display:block}.days .card{margin-bottom:.5rem}body{background:white}}
+@media print{header{background:white;color:black}.hero{display:block;padding-block:0}.hero h1{font-size:2.5rem}.eyebrow{color:black}.timer,nav,#packing,#links,#ideas,#drinks,#weather,#cold-days,footer,.btn{display:none!important}main>section{border:0}.card{break-inside:avoid}.days{display:block}.days .card{margin-bottom:.5rem}body{background:white}}
 /* Winter postcard palette and a soft snow pattern behind the hero. */
 :root{--paper:#f9f3fa;--line:#e6d9ec;--green:#41245d;--mint:#f5cefb;--red:#9d345e;--ink:#302440;--muted:#63526f;--white:#fffaff}
 header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px) 0 0/44px 44px,radial-gradient(circle at 15% 40%,#874b92,transparent 45%),linear-gradient(135deg,#262052,#552a67)}
@@ -110,14 +110,20 @@ header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px)
 .weather-pill:hover{background:#f3e5fa;transform:translateY(-1px)}
 .weather-note{background:#fff5e0;border-inline-start:4px solid #db9d54;padding:.65rem .95rem;border-radius:.65rem;font-size:.92rem;margin-top:.85rem}
 @media(max-width:38rem){.weather-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Cold Days & Spare Time Section */
+.cold-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.cold-card{background:linear-gradient(180deg,#fffaff 0%,#f7effc 100%);border:1px solid #dfc9ec;border-radius:1rem;padding:1.15rem;box-shadow:0 .3rem 0 #e9dcee;display:flex;flex-direction:column;justify-content:space-between;gap:.75rem}
+.cold-tag{display:inline-block;background:#ead8f5;color:var(--green);font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:1rem;width:fit-content}
+.cold-links{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:auto;padding-top:.4rem;border-top:1px solid var(--line);font-size:.9rem;font-weight:700}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap">
-<nav aria-label="ניווט ראשי"><strong>סופיה בחורף</strong><div><a href="#plan">מסלול</a><a href="#weather">מזג אוויר</a><a href="#ideas">רעיונות</a><a href="#drinks">אלכוהול</a><a href="#packing">אריזה</a><a href="#links">קישורים</a></div></nav>
+<nav aria-label="ניווט ראשי"><strong>סופיה בחורף</strong><div><a href="#plan">מסלול</a><a href="#weather">מזג אוויר</a><a href="#ideas">רעיונות</a><a href="#drinks">אלכוהול</a><a href="#packing">אריזה</a><a href="#cold-days">ליום קר</a></div></nav>
 <div class="hero">
-<div><p class="eyebrow">❄ בולגריה בחורף</p><h1>סופיה<br>בחורף</h1><p>חמישה חברים, שיטוט ברחובות ובפארקים, שווקי כריסמס, הר ויטושה, ספא מפשיר ולילות של פופ וקוקטיילים.</p></div>
+<div><p class="eyebrow">❄ בולגריה בחורף</p><h1>סופיה<br>בחורף</h1><p>חמישה חברים, שווקי כריסמס, סיור רגלי, ברים סודיים, טיול לרילה, גן חיות ולילות של פופ וקוקטיילים.</p></div>
 <section class="timer" aria-labelledby="timer-title">
 <h2 id="timer-title">עוד רגע סופיה</h2>
 <p id="departure-status">4 בדצמבר · 09:15 · שעון ישראל</p>
@@ -142,12 +148,12 @@ header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px)
 </div>
 <div id="weather-values" class="weather-widget" hidden></div>
 <div class="weather-note">
-<strong>טיפ להר ויטושה:</strong> ביום ראשון בבוקר בדקו את התחזית הנפרדת לאזור אלקו ואת מצב הגישה לפני היציאה. הנתונים כאן מתייחסים למרכז העיר.
+<strong>טיפ לטיול יום לרילה (ראשון):</strong> בדקו מראש את התחזית להרי רילה ולמנזר רילה והצטיידו בלבוש תרמי ונעליים אטומות לקור ולשלג. הנתונים כאן מתייחסים למרכז סופיה.
 </div>
 <div class="weather-footer">
 <div class="weather-pills">
 <a class="weather-pill" href="https://weather.sinoptik.bg/sofia-bulgaria-100727011/5-days" target="_blank" rel="noopener">🏙️ תחזית 5 ימים לעיר</a>
-<a class="weather-pill" href="https://skipedia.org/en/vitosha-aleko-sofia/weather-forecast" target="_blank" rel="noopener">🏔️ תחזית לאלקו · הר ויטושה</a>
+<a class="weather-pill" href="https://www.sinoptik.bg/rila-bulgaria-100727711/5-days" target="_blank" rel="noopener">🏔️ תחזית לאזור רילה</a>
 </div>
 <small class="muted">רענון אוטומטי כל 15 דקות · <a href="https://open-meteo.com/">Open-Meteo</a></small>
 </div>
@@ -155,56 +161,54 @@ header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px)
 <section id="plan">
 <div class="section-head"><div><h2>המסלול שלנו בסופיה</h2><p class="muted">4–8 בדצמבר 2026 · השעות במסלול הן הצעה לפי שעון סופיה.</p></div><button id="print" class="btn secondary" type="button">הדפסת מסלול</button></div>
 <div class="days">
-<article class="card itinerary-day"><p class="day-tag">שישי · 4 בדצמבר</p><h3><span aria-hidden="true">🎄</span> שיטוט במרכז, שוק כריסמס וליל שישי</h3><ol class="stops">
-<li><span class="stop-time">13:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Vitosha+Boulevard+Sofia">שדרות ויטושה ופארק ארמון התרבות (NDK)</a></strong><p>התמקמות במלון וסיבוב היכרות רגלי לאורך המדרחוב המרכזי, עצירה לקפה/נשנוש והליכה ברחבת NDK.</p></div></li>
-<li><span class="stop-time">17:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=German+Christmas+Market+City+Garden+Sofia">שוק הכריסמס הגרמני בגן העיר</a></strong><p>עוברים דרך התיאטרון הלאומי איוון ואזוב אל הדוכנים המוארים – יין חם, מאפים ואווירת חג חורפית.</p></div></li>
+<article class="card itinerary-day"><p class="day-tag">שישי · 4 בדצמבר</p><h3><span aria-hidden="true">🎄</span> קניון, שוק כריסמס, Bar Loga ומסיבה</h3><ol class="stops">
+<li><span class="stop-time">13:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&query=Paradise+Center+Sofia" target="_blank" rel="noopener">שופינג וצהריים ב־Paradise Center</a></strong><p>מתמקמים במלון ונוסעים במטרו M2 לתחנת Vitosha לקניון הגדול בעיר לשופינג מרוכז וארוחת צהריים.</p></div></li>
+<li><span class="stop-time">17:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&query=German+Christmas+Market+City+Garden+Sofia" target="_blank" rel="noopener">שוק הכריסמס הגרמני בגן העיר ושדרת ויטושה</a></strong><p>סיבוב לאורך שדרות ויטושה דרך התיאטרון הלאומי איוון ואזוב אל הדוכנים המוארים – יין חם, מאפים ואווירת חג.</p></div></li>
 <li><span class="stop-time">20:00</span><div><strong>ארוחת ערב בשרית / בולגרית</strong><p>ארוחה טובה ומחממת באזור המרכז או בסמטאות שישמן ואנגל קנצ׳ב לקראת הלילה.</p></div></li>
-<li><span class="stop-time">22:30</span><div><strong>חימום ב־5L Speakeasy או Sense Rooftop</strong><p>מתחילים בקוקטיילים ב־5L Speakeasy Bar (שריינו מראש לחמישה) או ב־Sense Rooftop מול הקתדרלה המוארת.</p></div></li>
-<li><span class="stop-time">00:30</span><div><strong>מסיבת פופ ומיינסטרים ב־Carrusel Club</strong><p>ממשיכים ל־Carrusel Club עם קונספט קרקסי, להיטי פופ, R&amp;B והאוס מסחרי (מומלץ לשריין מראש לחמישה).</p></div></li>
+<li><span class="stop-time">22:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&query=Underpass+by+Bar+Loga+Sofia" target="_blank" rel="noopener">חימום ב־Underpass by Bar Loga + Jameson</a></strong><p>עוצרים לדרינקים ואווירה מגניבה ב־Underpass by Bar Loga + Jameson (ואפשר לשלב גם גיחה ל־Sense Rooftop מול הקתדרלה).</p></div></li>
+<li><span class="stop-time">00:30</span><div><strong>מסיבת פופ ומיינסטרים ב־Carrusel Club</strong><p>ממשיכים ל־Carrusel Club עם קונספט קרקסי, להיטי פופ, R&B והאוס מסחרי (מומלץ לשריין מראש לחמישה).</p></div></li>
 </ol></article>
-<article class="card itinerary-day"><p class="day-tag">שבת · 5 בדצמבר</p><h3><span aria-hidden="true">🏛️</span> קתדרלה, היסטוריה, קניון אחד וליל פופ</h3><ol class="stops">
-<li><span class="stop-time">10:00</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Alexander+Nevsky+Cathedral+Sofia">קתדרלת אלכסנדר נבסקי וסווטה סופיה</a></strong><p>מתחילים בקתדרלה המפורסמת, ממשיכים לכנסיית סווטה סופיה הסמוכה ולשוק העתיקות שבחוץ.</p></div></li>
-<li><span class="stop-time">12:00</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Saint+George+Rotunda+Sofia">הרוטונדה של גאורגי הקדוש והשוק המקורה</a></strong><p>שיטוט בחצר הפנימית של הרוטונדה העתיקה, ביקור במוזיאון ההיסטוריה של סופיה וטעימות בשוק המקורה שממול.</p></div></li>
-<li><span class="stop-time">15:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Paradise+Center+Sofia">קניות ב־Paradise Center (הקניון היחיד בטיול)</a></strong><p>נסיעה במטרו M2 לתחנת Vitosha לקניון הגדול בעיר לשופינג מרוכז של אופנה, ספורט וקוסמטיקת ורדים.</p></div></li>
-<li><span class="stop-time">19:30</span><div><strong>התארגנות וארוחת ערב במרכז</strong><p>חזרה למרכז, רענון במלון וארוחת ערב באזור גרף איגנטייב או ויטושה.</p></div></li>
-<li><span class="stop-time">22:30</span><div><strong>דרינק פתיחה ב־By The Way או Phi Cocktail Bar</strong><p>מתחילים בבר קוקטיילים או בר תוסס במרכז העיר לפני היציאה לרחבה.</p></div></li>
-<li><span class="stop-time">00:30</span><div><strong>פופ, רטרו ורחבה משוחררת ב־Gramophone Club</strong><p>לילה של להיטי פופ, ניינטיז-אלפיים ומוזיקה שמחה (או PM Club לאופציה נוצצת יותר עם קוד לבוש מסודר).</p></div></li>
+<article class="card itinerary-day"><p class="day-tag">שבת · 5 בדצמבר</p><h3><span aria-hidden="true">🚶</span> סיור הליכה חינמי, גן חיות וסיור ברים סודיים</h3><ol class="stops">
+<li><span class="stop-time">11:00</span><div><strong><a href="https://freesofiatour.com/" target="_blank" rel="noopener">סיור הליכה חינמי בעיר (Free Sofia Tour)</a></strong><p>סיור רגלי מודרך ומעולה בין אתרי החובה של סופיה (קתדרלת אלכסנדר נבסקי, הרוטונדה, השרידים הרומיים ועוד). נקודת מפגש מול Palace of Justice.</p></div></li>
+<li><span class="stop-time">13:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&query=Sofia+Zoo+Bulgaria" target="_blank" rel="noopener">גן החיות החינמי של סופיה (Sofia Zoo)</a></strong><p>נסיעה קצרה ב־Bolt או תחבורה אל גן החיות הוותיק של סופיה לסיבוב צהריים רגוע.</p></div></li>
+<li><span class="stop-time">16:30</span><div><strong>השוק המקורה ומנוחה במלון</strong><p>חזרה למרכז לעצירת אוכל מקומי בשוק המקורה ורענון לקראת הערב.</p></div></li>
+<li><span class="stop-time">20:30</span><div><strong><a href="https://www.newsofiapubcrawl.com/hidden-bars-tour/" target="_blank" rel="noopener">סיור ברים סודיים (Hidden Bars Tour Sofia)</a></strong><p>סיור מודרך בין הברים הנסתרים והספיקאיזי הכי שווים בעיר (כולל מקומות כמו 5L Speakeasy ו־Hambara). חובה להירשם מראש לחמישה!</p></div></li>
+<li><span class="stop-time">00:30</span><div><strong>מסיבת פופ ורטרו ב־Gramophone Club</strong><p>ממשיכים לרחבה משוחררת של להיטי פופ, ניינטיז-אלפיים ומוזיקה שמחה (או PM Club לאופציה נוצצת יותר).</p></div></li>
 </ol></article>
-<article class="card itinerary-day"><p class="day-tag">ראשון · 6 בדצמבר</p><h3><span aria-hidden="true">🏔️</span> הר ויטושה, ספא מפשיר ושווקי כריסמס</h3><ol class="stops">
-<li><span class="stop-time">09:30–13:00</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Aleko+Hut+Vitosha+Sofia">הר ויטושה – אזור אלקו</a></strong><p>נסיעה ב־Bolt להר המושלג, תצפיות פנורמיות על סופיה, אוויר פסגות ומשקה חם בבקתה.</p></div></li>
-<li><span class="stop-time">13:00</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Boyana+Church+Sofia">מנזר בויאנה</a></strong><p>עצירה בכנסייה ההיסטורית המפורסמת בציורי הפרסקו שלה למרגלות ההר בדרך חזרה לעיר.</p></div></li>
-<li><span class="stop-time">15:00</span><div><strong>מסאז' וספא (חלון ההפשרה)</strong><p>שחרור שרירים אחרי ההר והקור – Victoria SPA, Padmalaya Massage, Тай Спа או מתחמי מלון (הזמינו מראש לחמישה).</p></div></li>
-<li><span class="stop-time">17:00</span><div><strong>בית הכנסת ו־<a href="https://www.google.com/maps/search/?api=1&amp;query=Sofia+Christmas+Fest+NDK">Sofia Christmas Fest ב־NDK</a></strong><p>ביקור בבית הכנסת המרכזי (פתוח בראשון), הליכה בפארק והמשך לשוק הכריסמס ב־NDK כולל החלקה על הקרח אם מתאים.</p></div></li>
-<li><span class="stop-time">20:00</span><div><strong>ארוחה בולגרית וברים שכונתיים</strong><p>ארוחה מסורתית במֶחָנָה וערב נינוח יותר בברים במרכז (The Cocktail Bar, The Gin House או Sputnik).</p></div></li>
+<article class="card itinerary-day"><p class="day-tag">ראשון · 6 בדצמבר</p><h3><span aria-hidden="true">🏔️</span> טיול יום לרילה, מסאז' מפשיר ו־NDK</h3><ol class="stops">
+<li><span class="stop-time">08:30–17:00</span><div><strong><a href="https://www.rilashuttle.com/" target="_blank" rel="noopener">סיור יום להרי רילה / מנזר רילה ושבעת האגמים</a></strong><p>יום מלא בטבע המושלג מחוץ לעיר – ביקור במנזר רילה המפורסם ובהרי רילה (ניתן להזמין שאטל/סיור יומי מאורגן או נהג פרטי לחמישה).</p></div></li>
+<li><span class="stop-time">17:30</span><div><strong>מסאז' וספא (חלון ההפשרה)</strong><p>שחרור שרירים אחרי יום שלם בהרים – Victoria SPA, Padmalaya Massage, Тай Спа או מתחמי מלון (הזמינו מראש לחמישה).</p></div></li>
+<li><span class="stop-time">19:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&query=Sofia+Christmas+Fest+NDK" target="_blank" rel="noopener">Sofia Christmas Fest בפארק NDK</a></strong><p>קפיצה לשוק החג המואר של NDK ליין חם, אוכל רחוב ואווירת כריסמס.</p></div></li>
+<li><span class="stop-time">21:00</span><div><strong>ארוחת ערב בולגרית (Mehana)</strong><p>מסיימים את היום בארוחה בולגרית חמה עם מנות לחלוקה במרכז העיר.</p></div></li>
 </ol></article>
 <article class="card itinerary-day"><p class="day-tag">שני · 7 בדצמבר</p><h3><span aria-hidden="true">🧣</span> להסתובב בסופיה, שווקים ולילה אחרון</h3><ol class="stops">
 <li><span class="stop-time">10:30</span><div><strong>בראנץ׳ ושמירת מזוודות במלון</strong><p>צ׳ק-אאוט, השארת התיקים באחסון של המלון ויציאה לבוקר נינוח בלי למהר.</p></div></li>
-<li><span class="stop-time">12:00</span><div><strong>שיטוט ברחוב <a href="https://www.google.com/maps/search/?api=1&amp;query=Graf+Ignatiev+Street+Sofia">גרף איגנטייב</a>, סמטאות שישמן והשוק המקורה</strong><p>הליכה חופשית ברחובות הציוריים, עצירה בכיכר סלבייקוב, דוכני ספרים/עתיקות וטעימות אוכל רחוב מקומי.</p></div></li>
-<li><span class="stop-time">14:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Borisova+Gradina+Sofia">בוריסובה גרדינה</a> (גן המלך בוריס)</strong><p>טיול רגלי בפארק הירוק-חורפי הגדול של סופיה עם קפה חם לדרך (ואם גשום – גלריית Kvadrat 500 או חדר בריחה).</p></div></li>
-<li><span class="stop-time">17:30</span><div><strong>סיבוב אורות אחרון בשווקי הכריסמס</strong><p>חזרה למרכז העיר לסיבוב השלמות בין דוכני החג, יין חם ואווירת כריסמס בערב.</p></div></li>
+<li><span class="stop-time">12:00</span><div><strong>שיטוט ברחוב <a href="https://www.google.com/maps/search/?api=1&query=Graf+Ignatiev+Street+Sofia" target="_blank" rel="noopener">גרף איגנטייב</a>, סמטאות שישמן ובית הכנסת</strong><p>הליכה חופשית ברחובות הציוריים, ביקור בבית הכנסת המרכזי, כיכר סלבייקוב ודוכני ספרים ועתיקות.</p></div></li>
+<li><span class="stop-time">14:30</span><div><strong><a href="https://www.google.com/maps/search/?api=1&query=Borisova+Gradina+Sofia" target="_blank" rel="noopener">בוריסובה גרדינה</a> (גן המלך בוריס)</strong><p>טיול רגלי בפארק הירוק-חורפי הגדול של סופיה עם קפה חם לדרך (ואם קר מדי – עברו להמלצות למטה).</p></div></li>
+<li><span class="stop-time">17:30</span><div><strong>סיבוב אורות אחרון בשווקי הכריסמס</strong><p>חזרה למרכז העיר לסיבוב השלמות בין דוכני החג, יין חם ומתנות אחרונות.</p></div></li>
 <li><span class="stop-time">19:30</span><div><strong>איסוף מזוודות מהמלון</strong><p>אוספים את התיקים לפני סגירת האחסון ומוודאים שלנהג יש את הטרמינל הנכון ומקום לכל התיקים של החמישה.</p></div></li>
 <li><span class="stop-time">20:00–22:00</span><div><strong>ארוחת פרידה בולגרית</strong><p>ארוחת ערב עשירה במרכז העיר עם מנות לחלוקה, בשרים וקינוח.</p></div></li>
-<li><span class="stop-time">22:00–01:45</span><div><strong>לילה אחרון: ברי קוקטיילים או חדר קריוקי מחומם</strong><p>הרמת כוסית ב־5L Speakeasy Bar / Phi Cocktail Bar או חדר קריוקי פרטי (ודאו מראש מקום מחומם שאפשר להמתין בו עם מזוודות עד הנסיעה לשדה).</p></div></li>
+<li><span class="stop-time">22:00–01:45</span><div><strong>לילה אחרון: ברי קוקטיילים או חדר קריוקי מחומם</strong><p>הרמת כוסית ב־Phi Cocktail Bar / Sputnik או חדר קריוקי פרטי (ודאו מראש מקום מחומם שאפשר להמתין בו עם מזוודות עד הנסיעה לשדה).</p></div></li>
 <li><span class="stop-time">02:00 · שלישי</span><div><strong>יציאה מתוכננת לשדה</strong><p>הזמינו נסיעה מראש והתאימו את שעת האיסוף למיקום ולזמן הנסיעה. היעד הוא להגיע לטרמינל עד 03:00 לפי שעון סופיה.</p></div></li>
 </ol></article>
 <article class="card itinerary-day"><p class="day-tag">שלישי · 8 בדצמבר</p><h3><span aria-hidden="true">🧳</span> יום החזרה · בשדה עד 03:00</h3><ol class="stops">
 <li><span class="stop-time">לפני היציאה</span><div><strong>בדיקה אחרונה והחזרי מס</strong><p>דרכון, טלפון, כרטיס עלייה למטוס ומזוודה, והחתמת טפסי Tax Free בשדה לפני הצ׳ק-אין.</p></div></li>
-<li><span class="stop-time">בדרך</span><div><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Sofia+Airport">נמל התעופה של סופיה</a></strong><p>בודקים את הטרמינל בפרטי ההזמנה ומתאמים את נקודת ההורדה בהתאם.</p></div></li>
+<li><span class="stop-time">בדרך</span><div><strong><a href="https://www.google.com/maps/search/?api=1&query=Sofia+Airport" target="_blank" rel="noopener">נמל התעופה של סופיה</a></strong><p>בודקים את הטרמינל בפרטי ההזמנה ומתאמים את נקודת ההורדה בהתאם.</p></div></li>
 </ol></article>
 </div>
-<p class="route-sources"><a href="https://www.mybulgaria.co.il/sofia-in-winter-travel-guide/">מדריך סופיה בחורף</a> · <a href="https://www.paradise-center.com/en/contact">שעות ותחבורה לקניון</a> · <a href="https://dev.sofiachristmasfest.bg/en/programa">תוכנית פסטיבל חג המולד</a> · <a href="https://nationalgallery.bg/visiting/kvadrat-500/">שעות הגלריה</a></p>
+<p class="route-sources"><a href="https://freesofiatour.com/" target="_blank" rel="noopener">Free Sofia Tour</a> · <a href="https://www.newsofiapubcrawl.com/hidden-bars-tour/" target="_blank" rel="noopener">Hidden Bars Tour</a> · <a href="https://www.rilashuttle.com/" target="_blank" rel="noopener">Rila Shuttle & Tours</a> · <a href="https://dev.sofiachristmasfest.bg/en/programa" target="_blank" rel="noopener">Sofia Christmas Fest</a></p>
 </section>
 <section id="ideas">
 <div class="section-head"><div><h2>מה בא לנו עכשיו?</h2><p class="muted">רעיונות להחלפה במסלול לפי מזג האוויר ומצב הרוח.</p></div>
 <button id="pick-idea" class="btn" type="button">🎲 תבחרו בשבילנו</button></div>
 <div aria-live="polite"><a id="picked-idea" class="picked" hidden></a></div>
 <div class="links">
-<article class="card idea-card" id="idea-market"><span class="idea-icon" aria-hidden="true">🎄</span><h3>שוק חג המולד והחלקה על הקרח</h3><p>יין חם, שוקו חם ודוכנים ב־NDK. אם המשטח פתוח ובא לכם לזוז, הוסיפו סיבוב החלקה.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Sofia+Christmas+Fest+NDK">פתיחה במפה</a></article>
-<article class="card idea-card" id="idea-food"><span class="idea-icon" aria-hidden="true">🥐</span><h3>סיבוב טעימות בולגרי</h3><p>התחילו בבניצה וקפה, והמשיכו לשוק המקורה במרכז. כל אחד בוחר משהו קטן לשולחן.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Central+Sofia+Market+Hall">פתיחה במפה</a></article>
-<article class="card idea-card" id="idea-art"><span class="idea-icon" aria-hidden="true">🎨</span><h3>יום גשם ב־Kvadrat 500</h3><p>גלריה ליד אלכסנדר נבסקי. אפשר לשלב עם עצירת קינוח אם הגשם ממשיך.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Kvadrat+500+Sofia">פתיחה במפה</a></article>
-<article class="card idea-card" id="idea-history"><span class="idea-icon" aria-hidden="true">🏛️</span><h3>סרדיקה מתחת לעיר</h3><p>חפשו את השרידים הרומיים ליד תחנת סרדיקה והמשיכו לכיוון בניין המרחצאות הישן.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ancient+Serdica+Complex+Sofia">פתיחה במפה</a></article>
-<article class="card idea-card" id="idea-night"><span class="idea-icon" aria-hidden="true">🪩</span><h3>לילה של פופ וברים</h3><p>שילוב של בר קוקטיילים (5L, By The Way או Sense Rooftop) עם רחבה ב־Carrusel או Gramophone.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Carrusel+Club+Sofia">פתיחה במפה</a></article>
-<article class="card idea-card" id="idea-park"><span class="idea-icon" aria-hidden="true">🌲</span><h3>טיול בפארק עם קפה לדרך</h3><p>אם יבש ונעים, קחו משהו חם וצאו להליכה בבוריסובה גרדינה.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Borisova+Gradina+Sofia">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-market"><span class="idea-icon" aria-hidden="true">🎄</span><h3>שוק חג המולד והחלקה על הקרח</h3><p>יין חם, שוקו חם ודוכנים ב־NDK. אם המשטח פתוח ובא לכם לזוז, הוסיפו סיבוב החלקה.</p><a href="https://www.google.com/maps/search/?api=1&query=Sofia+Christmas+Fest+NDK" target="_blank" rel="noopener">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-food"><span class="idea-icon" aria-hidden="true">🥐</span><h3>סיבוב טעימות בולגרי</h3><p>התחילו בבניצה וקפה, והמשיכו לשוק המקורה במרכז. כל אחד בוחר משהו קטן לשולחן.</p><a href="https://www.google.com/maps/search/?api=1&query=Central+Sofia+Market+Hall" target="_blank" rel="noopener">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-loga"><span class="idea-icon" aria-hidden="true">🥃</span><h3>Underpass by Bar Loga + Jameson</h3><p>דרינקים באווירה אורבנית מחתרתית במרכז העיר – מעולה לחימום הערב.</p><a href="https://www.google.com/maps/search/?api=1&query=Underpass+by+Bar+Loga+Sofia" target="_blank" rel="noopener">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-history"><span class="idea-icon" aria-hidden="true">🏛️</span><h3>סרדיקה מתחת לעיר</h3><p>חפשו את השרידים הרומיים ליד תחנת סרדיקה והמשיכו לכיוון בניין המרחצאות הישן.</p><a href="https://www.google.com/maps/search/?api=1&query=Ancient+Serdica+Complex+Sofia" target="_blank" rel="noopener">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-night"><span class="idea-icon" aria-hidden="true">🪩</span><h3>לילה של פופ וברים</h3><p>שילוב של סיור הברים הסודיים או Sense Rooftop עם רחבת פופ ב־Carrusel או Gramophone.</p><a href="https://www.google.com/maps/search/?api=1&query=Carrusel+Club+Sofia" target="_blank" rel="noopener">פתיחה במפה</a></article>
+<article class="card idea-card" id="idea-zoo"><span class="idea-icon" aria-hidden="true">🦁</span><h3>גן החיות של סופיה</h3><p>ביקור חינמי ונינוח ב־Sofia Zoo כשרוצים הפסקה מהרחובות העמוסים.</p><a href="https://www.google.com/maps/search/?api=1&query=Sofia+Zoo+Bulgaria" target="_blank" rel="noopener">פתיחה במפה</a></article>
 </div>
 </section>
 <section id="drinks">
@@ -251,7 +255,7 @@ header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px)
 </fieldset>
 <fieldset class="card"><legend>בחורף ועל הגוף</legend>
 <label class="check"><input type="checkbox" value="coat"><span>מעיל חם</span></label>
-<label class="check"><input type="checkbox" value="layers"><span>שכבות חמות וגרביים עבים</span></label>
+<label class="check"><input type="checkbox" value="layers"><span>שכבות חמות, ביגוד תרמי לרילה וגרביים עבים</span></label>
 <label class="check"><input type="checkbox" value="gloves"><span>כובע, כפפות וצעיף</span></label>
 <label class="check"><input type="checkbox" value="shoes"><span>נעליים נוחות שמתאימות גם למדרכות רטובות/שלג</span></label>
 <label class="check"><input type="checkbox" value="night"><span>בגדים ליציאה בערב ולמועדונים</span></label>
@@ -265,16 +269,88 @@ header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px)
 </fieldset>
 </div>
 </section>
-<section id="links">
-<div class="section-head"><div><h2>לפתוח בדרך</h2><p class="muted">בדקו שעות שוק ותוכנית מסיבות סמוך לנסיעה.</p></div></div>
-<div class="links">
-<div class="card"><a href="https://dev.sofiachristmasfest.bg/en">Sofia Christmas Fest</a><p>שוק חג המולד בפארק NDK ותוכנית האירועים.</p></div>
-<div class="card"><a href="https://www.google.com/maps/search/?api=1&amp;query=City+Garden+Sofia">גן העיר במפה</a><p>אזור השוק הגרמני והתיאטרון הלאומי.</p></div>
-<div class="card"><a href="https://www.google.com/maps/search/?api=1&amp;query=Alexander+Nevsky+Cathedral+Sofia">קתדרלת אלכסנדר נבסקי</a><p>נקודת התחלה לסיבוב במרכז.</p></div>
+<section id="cold-days">
+<div class="section-head">
+<div>
+<h2>❄️ קר מדי בחוץ או שנשאר זמן?</h2>
+<p class="muted">אופציות חמימות, מקורות ומיוחדות בסופיה להשראה ולשליפה מהירה · <a href="https://www.instagram.com/reel/DDH7VNkIcuJ/?cnvx=MWVmNWJyNWFqaWRocw==" target="_blank" rel="noopener">לריל ההמלצות באינסטגרם ↗</a></p>
+</div>
+</div>
+<div class="cold-grid">
+<article class="card cold-card">
+<span class="cold-tag">🏛️ תרבות ואמנות מקורה</span>
+<div>
+<h3>מוזיאון האשליות / גלריית Kvadrat 500</h3>
+<p>פתרון מעולה לשעה-שעתיים יבשות וחמות: צילומים מצחיקים ב־Museum of Illusions במרכז או שיטוט באמנות בולגרית ובינלאומית ב־Kvadrat 500.</p>
+</div>
+<div class="cold-links">
+<a href="https://museumofillusions.bg/en/" target="_blank" rel="noopener">Museum of Illusions ↗</a>
+<a href="https://nationalgallery.bg/visiting/kvadrat-500/" target="_blank" rel="noopener">Kvadrat 500 ↗</a>
+</div>
+</article>
+
+<article class="card cold-card">
+<span class="cold-tag">♨️ להתחמם בסטייל</span>
+<div>
+<h3>מרחצאות תרמיים וספא יום</h3>
+<p>בולגריה ידועה במעיינות המינרליים שלה – אפשר לקפוץ למתחם ספא עם בריכה חמה וסאונות במרכז העיר (כמו Sense Wellness או Victoria SPA) או ל־Bankya.</p>
+</div>
+<div class="cold-links">
+<a href="https://www.google.com/maps/search/?api=1&query=Victoria+SPA+Sofia" target="_blank" rel="noopener">Victoria SPA ↗</a>
+<a href="https://www.google.com/maps/search/?api=1&query=Sense+Hotel+Sofia+Spa" target="_blank" rel="noopener">Sense Wellness ↗</a>
+</div>
+</article>
+
+<article class="card cold-card">
+<span class="cold-tag">☕ בתי קפה ומקומות מיוחדים</span>
+<div>
+<h3>The Steps / Rainbow Factory / קפה בוטיק</h3>
+<p>עצירה חמימה לארוחת בוקר מאוחרת, מאפים מיוחדים או קוקטיילים באחד המקומות הכי פוטוגניים ואהובים על צעירים ומקומיים בסופיה.</p>
+</div>
+<div class="cold-links">
+<a href="https://www.google.com/maps/search/?api=1&query=The+Steps+Sofia" target="_blank" rel="noopener">The Steps במפה ↗</a>
+<a href="https://www.google.com/maps/search/?api=1&query=Rainbow+Factory+Sofia" target="_blank" rel="noopener">Rainbow Factory ↗</a>
+</div>
+</article>
+
+<article class="card cold-card">
+<span class="cold-tag">🎲 אקשן ומשחקים לחמישה</span>
+<div>
+<h3>חדר בריחה / קריוקי / ברים עם משחקים</h3>
+<p>סופיה נחשבת לאחת הבירות החזקות באירופה בחדרי בריחה מושקעים, חדרי קריוקי פרטיים או ברי משחקי קופסה וארקייד – מושלם לערב קר.</p>
+</div>
+<div class="cold-links">
+<a href="https://www.google.com/maps/search/?api=1&query=Escape+Rooms+Sofia+city+center" target="_blank" rel="noopener">חדרי בריחה במרכז ↗</a>
+<a href="https://www.google.com/maps/search/?api=1&query=Karaoke+bar+Sofia+center" target="_blank" rel="noopener">קריוקי במרכז ↗</a>
+</div>
+</article>
+
+<article class="card cold-card">
+<span class="cold-tag">🍷 אוכל ויין מקומי</span>
+<div>
+<h3>טעימות יין בולגרי או סדנת בישול/בניצה</h3>
+<p>אם נשאר אחה"צ פנוי וקר בחוץ, אפשר לשבת בבר יין אינטימי לטעימות יינות בלקניים (כמו Rubin ו־Mavrud) עם גבינות ונקניקים מקומיים.</p>
+</div>
+<div class="cold-links">
+<a href="https://www.google.com/maps/search/?api=1&query=Wine+tasting+bar+Sofia+center" target="_blank" rel="noopener">ברי יין במרכז ↗</a>
+<a href="https://www.google.com/maps/search/?api=1&query=Moma+Bulgarian+Food+and+Wine+Sofia" target="_blank" rel="noopener">Moma Restaurant ↗</a>
+</div>
+</article>
+
+<article class="card cold-card">
+<span class="cold-tag">📱 השראה מהרשת</span>
+<div>
+<h3>המלצות חורף בסופיה (Instagram Reel)</h3>
+<p>שמרו את הריל לשליפה מהירה של פינות חמד, מקומות לצילום ואווירת כריסמס בעיר כשבא לכם לגוון.</p>
+</div>
+<div class="cold-links">
+<a href="https://www.instagram.com/reel/DDH7VNkIcuJ/?cnvx=MWVmNWJyNWFqaWRocw==" target="_blank" rel="noopener">פתיחת הריל באינסטגרם ↗</a>
+</div>
+</article>
 </div>
 </section>
 </main>
-<footer class="wrap">סופיה בחורף</footer>
+<footer class="wrap">סופיה בחורף · חמישה חברים · 4–8.12</footer>
 <noscript><p class="wrap">יש להפעיל JavaScript כדי להשתמש בספירה לאחור ולשמור את הסימונים.</p></noscript>
 <script>
 "use strict";
