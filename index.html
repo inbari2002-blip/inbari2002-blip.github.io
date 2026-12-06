@@ -58,7 +58,7 @@ progress{display:block;width:min(22rem,100%);height:.8rem;accent-color:var(--gre
 footer{padding-block:1.5rem;color:var(--muted)}
 @media(max-width:46rem){.hero,.pack-grid,.links{grid-template-columns:1fr}.hero{gap:1.3rem}}
 @media(max-width:34rem){.days{grid-template-columns:1fr}}
-@media print{header{background:white;color:black}.hero{display:block;padding-block:0}.hero h1{font-size:2.5rem}.eyebrow{color:black}.timer,nav,#packing,#links,#ideas,#drinks,#weather,#cold-days,footer,.btn{display:none!important}main>section{border:0}.card{break-inside:avoid}.days{display:block}.days .card{margin-bottom:.5rem}body{background:white}}
+@media print{header{background:white;color:black}.hero{display:block;padding-block:0}.hero h1{font-size:2.5rem}.eyebrow{color:black}.timer,nav,#packing,#links,#ideas,#drinks,#slips,#weather,#cold-days,footer,.btn{display:none!important}main>section{border:0}.card{break-inside:avoid}.days{display:block}.days .card{margin-bottom:.5rem}body{background:white}}
 /* Winter postcard palette and a soft snow pattern behind the hero. */
 :root{--paper:#f9f3fa;--line:#e6d9ec;--green:#41245d;--mint:#f5cefb;--red:#9d345e;--ink:#302440;--muted:#63526f;--white:#fffaff}
 header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px) 0 0/44px 44px,radial-gradient(circle at 15% 40%,#874b92,transparent 45%),linear-gradient(135deg,#262052,#552a67)}
@@ -121,7 +121,7 @@ header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px)
 <body>
 <header>
 <div class="wrap">
-<nav aria-label="ניווט ראשי"><strong>סופיה בחורף</strong><div><a href="#plan">מסלול</a><a href="#weather">מזג אוויר</a><a href="#ideas">רעיונות</a><a href="#drinks">אלכוהול</a><a href="#packing">אריזה</a><a href="#cold-days">ליום קר</a></div></nav>
+<nav aria-label="ניווט ראשי"><strong>סופיה בחורף</strong><div><a href="#plan">מסלול</a><a href="#weather">מזג אוויר</a><a href="#ideas">רעיונות</a><a href="#drinks">אלכוהול</a><a href="#slips">החלקות</a><a href="#packing">אריזה</a><a href="#cold-days">ליום קר</a></div></nav>
 <div class="hero">
 <div><p class="eyebrow">❄ בולגריה בחורף</p><h1>סופיה<br>בחורף</h1><p>חמישה חברים, שווקי כריסמס, סיור רגלי, ברים סודיים, טיול לרילה, גן חיות ולילות של פופ וקוקטיילים.</p></div>
 <section class="timer" aria-labelledby="timer-title">
@@ -242,6 +242,23 @@ header{background:radial-gradient(circle at 10px 10px,#fff5 1px,transparent 2px)
 </div></div>
 </div>
 <p id="drink-message" role="status"></p>
+</section>
+<section id="slips">
+<div class="section-head"><div><h2>ספירת החלקות וכמעט החלקות</h2><p class="muted">יומן החלקות על הקרח והשלג שנשמר בדפדפן הזה.</p></div>
+<p class="total" aria-live="polite">סה״כ החלקות <strong id="slip-total">0</strong></p></div>
+<div class="drink-grid">
+<div class="card drink-card"><h3>🧊 החלקה מלאה</h3><div class="drink-controls">
+<button type="button" id="minus-slip" data-slip="slip" data-delta="-1" aria-label="הפחתת 🧊 החלקה מלאה">−</button>
+<output id="count-slip" aria-label="כמות 🧊 החלקה מלאה">0</output>
+<button type="button" data-slip="slip" data-delta="1" aria-label="הוספת 🧊 החלקה מלאה">+</button>
+</div></div>
+<div class="card drink-card"><h3>😅 כמעט החלקה</h3><div class="drink-controls">
+<button type="button" id="minus-near" data-slip="near" data-delta="-1" aria-label="הפחתת 😅 כמעט החלקה">−</button>
+<output id="count-near" aria-label="כמות 😅 כמעט החלקה">0</output>
+<button type="button" data-slip="near" data-delta="1" aria-label="הוספת 😅 כמעט החלקה">+</button>
+</div></div>
+</div>
+<p id="slip-message" role="status"></p>
 </section>
 <section id="packing">
 <div class="section-head"><div><h2>מה אורזים</h2><p class="muted">סמנו מה כבר בפנים. הסימונים נשמרים בדפדפן הזה.</p><label for="packed" id="packed-label">0 פריטים ארוזים</label><progress id="packed" value="0" max="1"></progress><p id="packing-message" role="status"></p></div></div>
@@ -432,6 +449,34 @@ renderDrinks();
 });
 
 renderDrinks();
+
+const slipsKey = "sofia-winter.slips.v1";
+const slipTypes = ["slip", "near"];
+const storedSlips = readStorage(slipsKey, {});
+const slips = Object.fromEntries(slipTypes.map((type) => {
+const count = storedSlips[type];
+return [type, Number.isSafeInteger(count) && count >= 0 ? count : 0];
+}));
+
+function renderSlips() {
+for (const type of slipTypes) {
+byId("count-" + type).textContent = slips[type];
+byId("minus-" + type).disabled = slips[type] === 0;
+}
+byId("slip-total").textContent = Object.values(slips).reduce((total, count) => total + count, 0);
+}
+
+byId("slips").addEventListener("click", (event) => {
+const button = event.target.closest("button[data-slip]");
+if (!button) return;
+const type = button.dataset.slip;
+slips[type] = Math.max(0, slips[type] + Number(button.dataset.delta));
+const saved = updateStorage(slipsKey, slips);
+byId("slip-message").textContent = saved ? "" : "הספירה זמינה עד לסגירת הדף.";
+renderSlips();
+});
+
+renderSlips();
 
 const checks = [...document.querySelectorAll("#packing input[type=checkbox]")];
 const savedPacking = readStorage(packingKey, []);
